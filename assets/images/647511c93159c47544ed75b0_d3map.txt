@@ -1,0 +1,418 @@
+let width, height;
+
+const nodes = [ 
+  // Your nodes data goes here
+  { id: "Attention"     , group: 0, label: "Attention"      , level: 1 },
+  { id: "Physiology"      , group: 0, label: "Physiology"       , level: 2 },
+  { id: "ADHD"          , group: 0, label: "ADHD"           , level: 2 },
+  { id: "Aids"          , group: 0, label: "Aids"           , level: 2 },
+  { id: "Capitalized Attention", group: 0, label: "Capitalized Attention", level: 2 },
+  { id: "Medications"   , group: 0, label: "Medications"    , level: 3},
+
+  { id: "Intelligence"  , group: 1, label: "Intelligence"   , level: 1 },
+  { id: "General Intelligence", group: 1, label: "General Intelligence", level: 2 },
+  { id: "Cognition"     , group: 1, label: "Cognition"      , level: 2 },
+  { id: "Education"     , group: 1, label: "Education"      , level: 2 },
+  { id: "Machine Intelligence", group: 1, label: "Machine Intelligence", level: 2},
+  { id: "Animal Intelligence", group: 1, label: "Animal Intelligence", level: 2},
+  { id: "AGI"           , group: 1, label: "AGI"            , level: 3},
+  { id: "Tools for Thought", group: 1, label: "Tools for Thought", level: 3},
+
+  { id: "Mental Health" , group: 2, label: "Mental Health"  , level: 1},
+  { id: "Anxiety"       , group: 2, label: "Anxiety"        , level: 2},
+  { id: "Depression"    , group: 2, label: "Depression"     , level: 2},
+  { id: "Psychedelic Therapy", group: 2, label: "Psychedelic Therapy", level: 2},
+  { id: "Drug Discovery", group: 2, label: "Drug Discovery" , level: 2},
+  { id: "Tools Aids Mental Health"  , group: 2, label: "Tools & Aids"   , level: 2},
+  { id: "Drug Use"      , group: 2, label: "Drug Use"       , level: 2},
+  { id: "Movement"      , group: 2, label: "Movement"       , level: 2},
+
+  { id: "Consciousness" , group: 3, label: "Consciousness"  , level: 1},
+  { id: "Self"          , group: 3, label: "Self"           , level: 2},
+  { id: "Altered States", group: 3, label: "Altered States" , level: 2},
+  { id: "Imagination"   , group: 3, label: "Imagination"    , level: 2},
+  { id: "Non-human"     , group: 3, label: "Non-human"      , level: 2},
+  { id: "Definitional Problems", group: 3, label: "Definitional Problems", level: 2},
+  { id: "Collective Consciousness", group: 3, label: "Collective Consciousness", level: 2},
+  { id: "Sleep"         , group: 3, label: "Sleep"          , level: 3},
+
+  { id: "BCI"           , group: 4, label: "BCI"            , level: 1},
+  { id: "Prosthetic"    , group: 4, label: "Prosthetic"     , level: 2},
+  { id: "Augmentative"  , group: 4, label: "Augmentative"   , level: 2},
+
+  { id: "Memory"        , group: 5, label: "Memory"         , level: 1},
+  { id: "Engrams"       , group: 5, label: "Engrams"        , level: 2},
+  { id: "Memory Implants", group: 5, label: "Memory Implants", level: 2},
+  { id: "Collective Memories", group: 5, label: "Collective Memories", level: 2},
+
+  { id: "Creativity"    , group: 6, label: "Creativity"     , level: 1},
+  { id: "Art"           , group: 6, label: "Art"            , level: 2},
+  { id: "Tools Aids Creativity"  , group: 6, label: "Tools & Aids"   , level: 2},
+  { id: "Aesthetics"    , group: 6, label: "Aesthetics"     , level: 2},
+
+  { id: "Social"        , group: 7, label: "Social"         , level: 1},
+  { id: "Media"         , group: 7, label: "Media"          , level: 2},
+  { id: "Privacy"       , group: 7, label: "Privacy"        , level: 3},
+  { id: "Peace conflict", group: 7, label: "Peace & conflict", level: 2},
+  { id: "Violence"      , group: 7, label: "Violence"       , level: 2},
+  { id: "Trust"         , group: 7, label: "Trust"          , level: 2},
+  { id: "Morality"      , group: 7, label: "Morality"       , level: 2},
+  { id: "Correction"    , group: 7, label: "\"Correction\"" , level: 2},
+  { id: "Language"      , group: 7, label: "Language"       , level: 2},
+  { id: "Religion"      , group: 7, label: "Religion"       , level: 2},
+
+  { id: "Behavioral Design", group: 8, label: "Behavioral Design", level: 1},
+  { id: "Bias"          , group: 8, label: "Bias"           , level: 2},
+  { id: "Responsible Design", group: 8, label: "Responsible Design", level: 2},
+  { id: "Incentive Systems", group: 8, label: "Incentive Systems", level: 2},
+  { id: "Devices"       , group: 8, label: "Devices"        , level: 2},
+  { id: "Human Connection Isolation", group: 8, label: "Connection & Isolation", level: 3}
+];
+
+const links = [
+  // Your links data goes here
+  { target: "Attention", source: "Physiology" , strength: 0.7 },
+  { target: "Attention", source: "ADHD" , strength: 0.7 },
+  { target: "Attention", source: "Aids" , strength: 0.7 },
+  { target: "Attention", source: "Capitalized Attention" , strength: 0.7 },
+  { target: "Attention", source: "Education" , strength: 0.001 },
+  { target: "ADHD", source: "Medications" , strength: 0.3 },
+  { target: "Aids", source: "Medications" , strength: 0.3 },
+
+  { target: "Intelligence", source: "General Intelligence" , strength: 0.7 },
+  { target: "Intelligence", source: "Cognition" , strength: 0.7 },
+  { target: "Intelligence", source: "Education" , strength: 0.7 },
+  { target: "Intelligence", source: "Machine Intelligence" , strength: 0.7 },
+  { target: "Intelligence", source: "Animal Intelligence" , strength: 0.7 },
+  { target: "Cognition", source: "Tools for Thought" , strength: 0.3 },
+  { target: "Education", source: "Tools for Thought" , strength: 0.3 },
+  { target: "Aids", source: "Tools for Thought" , strength: 0.001 },
+  { target: "Education", source: "Aids" , strength: 0.001 },
+  { target: "Education", source: "Attention" , strength: 0.001 },
+  { target: "AGI", source: "General Intelligence" , strength: 0.3 },
+  { target: "AGI", source: "Machine Intelligence" , strength: 0.3 },
+
+  { target: "Mental Health", source: "Anxiety" , strength: 0.7 },
+  { target: "Mental Health", source: "Depression" , strength: 0.7 },
+  { target: "Mental Health", source: "Tools Aids Mental Health" , strength: 0.7 },
+  { target: "Mental Health", source: "Psychedelic Therapy" , strength: 0.7 },
+  { target: "Mental Health", source: "Drug Discovery" , strength: 0.7 },
+  { target: "Mental Health", source: "Drug Use" , strength: 0.7 },
+  { target: "Mental Health", source: "Movement" , strength: 0.7 },
+  { target: "Mental Health", source: "Religion" , strength: 0.001 },
+  { target: "Psychedelic Therapy", source: "Anxiety" , strength: 0.3 },
+  { target: "Psychedelic Therapy", source: "Depression" , strength: 0.3 },
+  { target: "Psychedelic Therapy", source: "Drug Discovery" , strength: 0.3 },
+  { target: "Drug Discovery", source: "Machine Intelligence" , strength: 0.001 },
+  { target: "Cognition", source: "Movement" , strength: 0.001 },
+
+  { target: "Consciousness", source: "Self" , strength: 0.7 },
+  { target: "Consciousness", source: "Imagination" , strength: 0.7 },
+  { target: "Consciousness", source: "Altered States" , strength: 0.7 },
+  { target: "Consciousness", source: "Non-human" , strength: 0.7 },
+  { target: "Consciousness", source: "Definitional Problems" , strength: 0.7 },
+  { target: "Consciousness", source: "Collective Consciousness" , strength: 0.7 },
+  { target: "Consciousness", source: "Language" , strength: 0.3 },
+  { target: "Altered States", source: "Sleep" , strength: 0.3 },
+  { target: "Altered States", source: "Drug Use" , strength: 0.001 },
+  { target: "Altered States", source: "Psychedelic Therapy" , strength: 0.001 },
+  
+  { target: "BCI", source: "Prosthetic" , strength: 0.7 },
+  { target: "BCI", source: "Augmentative" , strength: 0.7 },
+  { target: "BCI", source: "Machine Intelligence" , strength: 0.001 },
+  { target: "BCI", source: "Memory Implants" , strength: 0.001 },
+
+  { target: "Memory", source: "Engrams" , strength: 0.7 },
+  { target: "Memory", source: "Memory Implants" , strength: 0.7 },
+  { target: "Memory", source: "Collective Memories" , strength: 0.7 },
+  { target: "Memory", source: "Machine Intelligence" , strength: 0.001 },
+  { target: "Collective Memories", source: "Collective Consciousness" , strength: 0.001 },
+
+  { target: "Creativity", source: "Art" , strength: 0.7 },
+  { target: "Creativity", source: "Tools Aids Creativity" , strength: 0.7 },
+  { target: "Creativity", source: "Aesthetics" , strength: 0.7 },
+  { target: "Creativity", source: "Education" , strength: 0.001 },
+  { target: "Creativity", source: "Imagination" , strength: 0.001 },
+
+  { target: "Social", source: "Peace conflict" , strength: 0.7 },
+  { target: "Social", source: "Violence" , strength: 0.7 },
+  { target: "Social", source: "Trust" , strength: 0.7 },
+  { target: "Social", source: "Morality" , strength: 0.7 },
+  { target: "Social", source: "Media" , strength: 0.7 },
+  { target: "Social", source: "Correction" , strength: 0.7 },
+  { target: "Social", source: "Religion" , strength: 0.7 },
+  { target: "Social", source: "Language" , strength: 0.7 },
+  { target: "Social", source: "Capitalized Attention" , strength: 0.001 },
+  { target: "Social", source: "Collective Consciousness" , strength: 0.001 },
+  { target: "Social", source: "Aesthetics" , strength: 0.001 },
+  { target: "Trust", source: "Media" , strength: 0.3 },
+  { target: "Religion", source: "Morality" , strength: 0.3 },
+  { target: "Media", source: "Privacy" , strength: 0.3 },
+  { target: "Media", source: "Peace conflict" , strength: 0.3 },
+  { target: "Media", source: "Trust" , strength: 0.3 },
+  { target: "Media", source: "Capitalized Attention" , strength: 0.001 },
+  { target: "Correction", source: "Peace conflict" , strength: 0.3 },
+  { target: "Correction", source: "Violence" , strength: 0.3 },
+  { target: "Correction", source: "Morality" , strength: 1.3 },
+  { target: "Correction", source: "Human Connection Isolation" , strength: 0.001 },
+
+  { target: "Behavioral Design", source: "Bias" , strength: 0.7 },
+  { target: "Behavioral Design", source: "Incentive Systems" , strength: 0.7 },
+  { target: "Behavioral Design", source: "Responsible Design" , strength: 0.7 },
+  { target: "Behavioral Design", source: "Devices" , strength: 0.7 },
+  { target: "Behavioral Design", source: "Trust" , strength: 0.001 },
+  { target: "Devices", source: "Human Connection Isolation" , strength: 0.3 },
+  { target: "Devices", source: "Capitalized Attention" , strength: 0.001 },
+  { target: "Human Connection Isolation", source: "Mental Health" , strength: 0.001 },
+  { target: "Human Connection Isolation", source: "Collective Consciousness" , strength: 0.001 },
+  { target: "Human Connection Isolation", source: "Media" , strength: 0.001 }
+];
+
+var svg = d3.select("#graph");
+
+function updateDimensions() {
+  const parent = svg.node().parentNode.getBoundingClientRect();
+  width = parent.width;
+  height = parent.height;
+  svg.attr("width", width).attr("height", height);
+}
+
+window.addEventListener("resize", updateDimensions);
+updateDimensions();
+
+var linkForce = d3.forceLink(links)
+      .id(d => d.id)
+      .distance(100)
+      .strength(d => d.strength);
+
+// SPATIALLY ORGANIZE NODES - START
+const level1Nodes = nodes.filter(node => node.level === 1);
+const padding = 50; // Space from the left and right edges of the SVG element
+const level1Spacing = (width - 2 * padding) / (level1Nodes.length - 1);
+
+nodes.forEach((node, index) => {
+  if (node.level === 1) {
+    const level1Index = level1Nodes.findIndex(level1Node => level1Node.id === node.id);
+    node.x = padding + level1Spacing * level1Index;
+    node.y = height / 2;
+  } else {
+    node.x = width / 2;
+    node.y = height / 2;
+  }
+});
+
+// SPATIALLY ORGANIZE NODES - END
+
+var simulation = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(links).id(d => d.id))
+  // .force("charge", d3.forceManyBody().strength(d => d.level === 1 ? -600 : -300))
+  .force("charge", d3.forceManyBody().strength(d => {
+    if (window.innerWidth < 991) {
+      return d.level === 1 ? -240 : -120;
+    } else {
+      return d.level === 1 ? -600 : -300;
+    }
+  }))
+  .force("center", d3.forceCenter(width / 2, height / 2))
+  //.force("collide", d3.forceCollide().radius(d => 50));
+  // .force("collide", d3.forceCollide().radius(d => d.level === 1 ? 96 : 64));
+  .force("collide", d3.forceCollide().radius(d => {
+    if (window.innerWidth < 991) {
+      return d.level === 1 ? 72 : 40;
+    } else {
+      return d.level === 1 ? 96 : 60;
+    }
+  }));
+
+
+// Update force strengths and offset radii on smaller screens and also dynamically change it on screen resize
+function updateForces() {
+  simulation.force("charge").strength(d => {
+    if (window.innerWidth < 991) {
+      return d.level === 1 ? -240 : -120;
+    } else {
+      return d.level === 1 ? -600 : -300;
+    }
+  });
+  simulation.force("collide").radius(d => {
+    if (window.innerWidth < 991) {
+      return d.level === 1 ? 72 : 42;
+    } else {
+      return d.level === 1 ? 96 : 60;
+    }
+  });
+  simulation.alpha(1).restart();
+}
+
+d3.select(window).on('resize', updateForces);
+
+
+// Add lines for the links
+var link = svg.append("g")
+  .attr("class", "links")
+  .selectAll("line")
+  .data(links)
+  .enter().append("line")
+  .style("stroke", "#555")
+  .style("stroke-opacity", d => Math.sqrt(d.strength) * 8)
+  .style("stroke-width", 1);
+
+// Add circles and labels for the nodes
+var node = svg.append("g")
+  .attr("class", "nodes")
+  .selectAll("g")
+  .data(nodes)
+  .enter().append("g");
+
+node.append("circle")
+  .attr("r", 3)
+  //.attr("fill", d => d3.schemeCategory10[d.group]);
+  .attr("fill", "transparent");
+
+// Create the node text labels
+const text = node
+  .append("g")
+  .attr("class", "nodeText");
+
+// Append a rect element as background for each text label
+text.append("rect")
+  .attr("class", "textBackground")
+  .attr("fill", "#1a1a1a")
+  .attr("rx", 4)
+  .attr("ry", 4);
+
+// Append the text element and set its attributes
+text.append("text")
+  .text(d => d.label)
+  .attr("class", "label")
+  .style("font-size", d => d.level === 1 ? "16px" : "15px")
+  .style("font-family", "Epilogue, sans-serif")
+  .style("text-shadow", "0px 1px 8px #101010, 0px 1px 4px #101010")
+  .style("font-weight", d => d.level === 1 ? "700" : "200") // Set font-weight based on the node's group
+  .style("text-transform", d => d.level === 1 ? "uppercase" : "none")
+  .style("fill", d => d.level === 1 ? "#ddd" : "#ccc")
+  .style("text-anchor", "middle") // Add this line to center align the text horizontally
+  .attr("dy", "0.35em") // Add this line to center align the text vertically
+  .attr("dx", 1);
+
+// Modify the font size based on the screen width
+var screenWidth = window.innerWidth || document.documentElement.clientWidth;
+if (screenWidth < 991) {
+  d3.selectAll(".label")
+    .style("font-size", d => d.level === 1 ? "13px" : "12px");
+}
+
+// Add a resize event listener to update the font size when the screen size changes
+window.addEventListener("resize", function() {
+  var screenWidth = window.innerWidth || document.documentElement.clientWidth;
+  if (screenWidth < 991) {
+    d3.selectAll(".label")
+      .style("font-size", d => d.level === 1 ? "13px" : "12px");
+  } else {
+    d3.selectAll(".label")
+      .style("font-size", d => d.level === 1 ? "16px" : "15px");
+  }
+});
+
+// Update positions of nodes and links but keep them within bounds of the parent
+const radius = 20;
+simulation.on("tick", () => {
+  node
+    .attr("transform", d => {
+      d.x = Math.max(radius, Math.min(width - radius, d.x));
+      d.y = Math.max(radius, Math.min(height - radius, d.y));
+      return `translate(${d.x},${d.y})`;
+    });
+
+  link
+    .attr("x1", d => d.source.x)
+    .attr("y1", d => d.source.y)
+    .attr("x2", d => d.target.x)
+    .attr("y2", d => d.target.y);
+  
+  // Update the position and size of the rect elements
+  text.select("rect.textBackground")
+    .attr("x", function(d) {
+      const textEl = d3.select(this.parentNode).select("text").node();
+      return -textEl.getBBox().width / 2 -6; // Update the x attribute
+    })
+    .attr("y", d => (d.level === 1 ? -15 : -12))
+    .attr("width", function(d) {
+      const textEl = d3.select(this.parentNode).select("text").node();
+      return textEl.getBBox().width + 12;
+    })
+    .attr("height", d => (d.level === 1 ? 30 : 26));
+});
+
+
+// DRAG BEHAVIOUR - START
+var drag = d3.drag()
+  .on("start", dragstarted)
+  .on("drag", dragged)
+  .on("end", dragended);
+
+node.call(drag);
+
+function dragstarted(d) {
+  if (!d3.event.active) simulation.alphaTarget(0.3).restart();
+  d.fx = d.x;
+  d.fy = d.y;
+  node.style("opacity", o => (isConnected(o, d) || o === d ? 1 : 0.5));
+  link.style("stroke-opacity", o => (o.source === d || o.target === d ? 1 : 0.5));
+  link.style("stroke", o => (o.source === d || o.target === d ? "#fff" : "#555"));
+  text.select(".label").style("font-weight", o => (isConnected(o, d) || o === d ? (d => d.level === 1 ? "700" : "400") : (d => d.level === 1 ? "700" : "200")));
+  text.select(".label").style("fill", o => (isConnected(o, d) || o === d ? "#fff" : (d => d.level === 1 ? "#ddd" : "#ccc")));
+  text.select("rect.textBackground").style("opacity", o => (isConnected(o, d) || o === d ? 1 : 0));
+  d3.select(this).select("rect.textBackground").style("stroke", "white").style("stroke-width", "0.6");
+  this.parentNode.appendChild(this);
+}
+
+function dragged(d) {
+  d.fx = d3.event.x;
+  d.fy = d3.event.y;
+}
+
+function dragended(d) {
+  if (!d3.event.active) simulation.alphaTarget(0);
+  d.fx = null;
+  d.fy = null;
+}
+
+// DRAG BEHAVIOUR - END
+
+
+// HOVER & CLICK BEHAVIOUR - START
+// Create an index of connected nodes
+const linkedByIndex = {};
+links.forEach(link => {
+  linkedByIndex[`${link.source.index},${link.target.index}`] = true;
+});
+
+function isConnected(a, b) {
+  return linkedByIndex[`${a.index},${b.index}`] || linkedByIndex[`${b.index},${a.index}`];
+}
+
+function mouseenter(d) {
+  node.style("opacity", o => (isConnected(o, d) || o === d ? 1 : 0.5));
+  link.style("stroke-opacity", o => (o.source === d || o.target === d ? 1 : 0.5));
+  link.style("stroke", o => (o.source === d || o.target === d ? "#fff" : "#555"));
+  text.select(".label").style("font-weight", o => (isConnected(o, d) || o === d ? (d => d.level === 1 ? "700" : "400") : (d => d.level === 1 ? "700" : "200")));
+  text.select(".label").style("fill", o => (isConnected(o, d) || o === d ? "#fff" : (d => d.level === 1 ? "#ddd" : "#ccc")));
+  text.select("rect.textBackground").style("opacity", o => (isConnected(o, d) || o === d ? 1 : 0));
+  d3.select(this).select("rect.textBackground").style("stroke", "white").style("stroke-width", "0.6");
+  this.parentNode.appendChild(this);
+}
+
+function mouseleave() {
+  node.style("opacity", 1);
+  link.style("stroke-opacity", d => Math.sqrt(d.strength) * 8);
+  link.style("stroke", "#555");
+  text.select(".label").style("font-weight", d => d.level === 1 ? "700" : "200");
+  text.select(".label").style("fill", d => d.level === 1 ? "#ddd" : "#ccc");
+  text.select("rect.textBackground").style("opacity", 0);
+  d3.select(this).select("rect").style("stroke", "none");
+}
+
+node.on("mouseenter", mouseenter).on("mouseleave", mouseleave);
+
+// HOVER & CLICK BEHAVIOUR - END
