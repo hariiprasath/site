@@ -21,6 +21,10 @@ ASSET_HOSTS = (r"cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com|"
 ASSET_RE = re.compile(r"(?:https?:)?//(?:" + ASSET_HOSTS + r")/[^\s\"'<>\\,&;`]+")
 CSS_URL_RE = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)")
 
+# The published site requests only weights 300-700 without italics, but its CSS
+# also uses 200, 800 and italics, so request the full set instead.
+FONT_FAMILIES = '["EB Garamond:regular,500,600,700,italic,500italic,600italic,700italic","Epilogue:200,300,regular,500,600,700,800,200italic,300italic,italic,500italic,600italic,700italic,800italic:latin,latin-ext","Big Shoulders Display:200,regular,500,600,700,800","Big Shoulders Text:200,regular,500,600,700,800","Crimson Pro:200,300,regular,500,600,700,800,900,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic","Crimson Text:regular,italic,600,600italic,700,700italic","IBM Plex Mono:100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic"]'
+
 # Raw downloads are cached here so an interrupted run resumes where it stopped.
 CACHE = os.environ.get("MIRROR_CACHE") or os.path.join(OUT, "_cache")
 
@@ -186,6 +190,7 @@ def main():
         # Rewritten files no longer match their hashes; nothing is cross-origin now.
         text = re.sub(r'\s(?:integrity|crossorigin)="[^"]*"', "", text)
         text = re.sub(r'<link href="https://cdn\.prod\.website-files\.com" rel="preconnect"/>', "", text)
+        text = re.sub(r'families:\s*\[[^\]]*\]', lambda _: 'families: ' + FONT_FAMILIES, text)
         text = rewrite_text(text, base)
 
         def link(m):
